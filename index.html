@@ -324,6 +324,15 @@
       overflow: hidden;
     }
 
+    @media (max-width: 767px) {
+      #hero {
+        height: calc(100svh - 72px);
+        min-height: 500px;
+        align-items: flex-start;
+        padding-top: clamp(2.5rem, 10vw, 4rem);
+      }
+    }
+
     .hero-bg {
       position: absolute;
       inset: 0;
@@ -777,14 +786,15 @@
       flex-direction: column;
       align-items: center;
       gap: 1rem;
-      padding: 2rem 2.5rem;
+      padding: 2rem 1.5rem;
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.10);
       border-radius: 3px;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-      min-width: 200px;
+      width: 200px;
+      flex-shrink: 0;
     }
 
     .social-card:hover {
@@ -1502,11 +1512,6 @@
       <div class="container">
         <div class="highlights-grid">
           <div class="highlight-item">
-            <div class="highlight-icon">⭐</div>
-            <div class="highlight-label">Google Rating</div>
-            <div class="highlight-value">4.7 · +1,200 reseñas</div>
-          </div>
-          <div class="highlight-item">
             <div class="highlight-icon">🍝</div>
             <div class="highlight-label">Especialidad</div>
             <div class="highlight-value">Pasta artesanal fresca</div>
@@ -1605,8 +1610,8 @@
           <div class="menu-cta-inner">
             <div class="menu-cta-icon" aria-hidden="true">🍝</div>
             <div class="menu-cta-text">
-              <h3>Antipastos · Pastas · Pizzas · Risottos</h3>
-              <p>Ensaladas · Carnes · Mariscos · Postres · Bebidas · Café</p>
+              <h3>Conoce nuestro menú</h3>
+              <p>Pastas, pizzas, risottos, postres y más — todo hecho aquí.</p>
             </div>
             <a href="menu.html" class="btn btn-primary menu-cta-btn" target="_blank">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2015,7 +2020,7 @@
         <div class="mapa-grid">
           <div class="mapa-iframe-wrap reveal">
             <iframe
-              src="https://maps.google.com/maps?q=19.7023885,-101.1876328&z=17&output=embed"
+              src="https://maps.google.com/maps?q=19.7023885,-101.1876328&z=17&output=embed&ll=19.7023885,-101.1876328"
               title="Mapa: Spaghetteria La Piccola Italia en Morelia"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -2057,7 +2062,7 @@
                 <span class="parking-badge">Valet parking externo ~$50 MXN</span>
               </div>
             </div>
-            <a href="https://www.google.com/maps/place/Spaghetteria+La+Piccola+Italia/@19.7023885,-101.1876328,17z"
+            <a href="https://www.google.com/maps/place/Spaghetteria+La+Piccola+Italia/@19.7023935,-101.1902077,17z/data=!3m1!4b1!4m6!3m5!1s0x842d0e73ae05f4bf:0xb5caa52d4e5c8641!8m2!3d19.7023885!4d-101.1876328!16s%2Fg%2F1tf_t5n_?entry=ttu&g_ep=EgoyMDI2MDQwOC4wIKXMDSoASAFQAw%3D%3D"
                class="btn btn-outline" target="_blank" rel="noopener noreferrer"
                style="margin-top:0.5rem; width:100%; justify-content:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2130,7 +2135,7 @@
                 </svg>
               </div>
               <div class="contacto-info-text">
-                <a href="https://www.google.com/maps/place/Spaghetteria+La+Piccola+Italia/@19.7023885,-101.1876328,17z" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.google.com/maps/place/Spaghetteria+La+Piccola+Italia/@19.7023935,-101.1902077,17z/data=!3m1!4b1!4m6!3m5!1s0x842d0e73ae05f4bf:0xb5caa52d4e5c8641!8m2!3d19.7023885!4d-101.1876328!16s%2Fg%2F1tf_t5n_?entry=ttu&g_ep=EgoyMDI2MDQwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
                   Fray Manuel Navarrete 53
                 </a>
                 <small>Centro Histórico, Morelia, Michoacán</small>
@@ -2186,7 +2191,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2024 Spaghetteria La Piccola Italia · Morelia, Michoacán · Todos los derechos reservados</span>
+        <span>© 2026 Spaghetteria La Piccola Italia · Morelia, Michoacán · Todos los derechos reservados</span>
         <span>Built with Claude Web Builder by <a href="https://tododeia.com" target="_blank" rel="noopener noreferrer">Tododeia</a></span>
       </div>
     </div>
