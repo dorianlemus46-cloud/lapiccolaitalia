@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menú — Spaghetteria La Piccola Italia</title>
+  <meta name="description" content="Menú completo: pastas artesanales, pizzas de horno de leña, risottos, postres y más. La Piccola Italia, Centro Histórico de Morelia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       #fdf6ed;
+      --espresso:    #1c0f06;
+      --espresso-soft: #4a2e1a;
+      --terracotta:  #b84a28;
+      --terra-hover: #c95530;
+      --terra-light: #f7ede7;
+      --gold:        #a07830;
+      --gold-light:  #f0e4c8;
+      --surface:     #f5ede0;
+      --border:      #e8d9c6;
+      --border-dark: #d4c0a4;
+      --white:       #fefaf5;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Lora', Georgia, serif;
+      --font-ui:      'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--espresso);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    .menu-header {
+      background: var(--espresso);
+      padding: 2rem 1.5rem 1.75rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .menu-header-logo {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      color: var(--white);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-header-sub {
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── CATEGORY NAV ─── */
+    .cat-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 92px;
+      z-index: 40;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-nav::-webkit-scrollbar { display: none; }
+
+    .cat-nav-inner {
+      display: flex;
+      padding: 0 1rem;
+      min-width: max-content;
+    }
+
+    .cat-link {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--espresso-soft);
+      text-decoration: none;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-link:hover, .cat-link.active {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    /* ─── LAYOUT ─── */
+    .menu-body {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1rem 4rem;
+    }
+
+    /* ─── CATEGORY SECTION ─── */
+    .category {
+      padding-top: 3rem;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-icon {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .category-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--espresso);
+      line-height: 1;
+    }
+
+    .category-desc {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--espresso-soft);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── DISH ITEM ─── */
+    .dish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .dish-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dish-item:last-child { border-bottom: none; }
+
+    .dish-item.featured {
+      background: oklch(68% 0.10 80 / 0.04);
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      border-radius: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dish-left { flex: 1; }
+
+    .dish-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+
+    .dish-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--espresso);
+      line-height: 1.2;
+    }
+
+    .dish-star {
+      font-size: 0.65rem;
+      font-family: var(--font-ui);
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.06em;
+      background: var(--gold-light);
+      color: #7a5a18;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    .dish-desc {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--espresso-soft);
+      line-height: 1.55;
+    }
+
+    /* ─── CATEGORY DIVIDER ─── */
+    .cat-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0 0;
+    }
+
+    .cat-divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .cat-divider-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER BAR ─── */
+    .menu-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .menu-footer-note {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--espresso-soft);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .menu-footer-note strong { color: var(--terracotta); font-weight: 500; }
+
+    .menu-footer-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.65rem 1.25rem;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .footer-btn:active { transform: scale(0.97); }
+
+    .footer-btn-wa {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .footer-btn-wa:hover {
+      background: #1ebe59;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.3);
+    }
+
+    .footer-btn-back {
+      background: var(--espresso);
+      color: var(--white);
+    }
+
+    .footer-btn-back:hover {
+      background: #2a1508;
+      box-shadow: 0 4px 14px rgba(28,15,6,0.2);
+    }
+
+    /* ─── CASH BADGE ─── */
+    .cash-banner {
+      background: var(--terra-light);
+      border-top: 2px solid var(--terracotta);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    /* ─── PRICE RANGE BADGE ─── */
+    .price-banner {
+      background: var(--espresso);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .price-item {
+      text-align: center;
+    }
+
+    .price-label {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .price-value {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .price-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <header class="menu-header" role="banner">
+    <span class="menu-header-logo">La Piccola Italia</span>
+    <span class="menu-header-sub">Assaggia la differenza · Morelia</span>
+  </header>
+
+  <!-- ─── PRICE + CASH BANNER ─── -->
+  <div class="price-banner" role="note" aria-label="Información de precios">
+    <div class="price-item">
+      <span class="price-label">Rango de precios</span>
+      <span class="price-value">$150 – $350 MXN</span>
+    </div>
+    <div class="price-divider" aria-hidden="true"></div>
+    <div class="price-item">
+      <span class="price-label">Horario</span>
+      <span class="price-value">Mar–Dom · 1–7 PM</span>
+    </div>
+    <div class="price-divider" aria-hidden="true"></div>
+    <div class="price-item">
+      <span class="price-label">Calificación</span>
+      <span class="price-value">★ 4.7 Google</span>
+    </div>
+  </div>
+
+  <div class="cash-banner" role="note" aria-label="Aviso de pago">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+    </svg>
+    Solo efectivo · No se aceptan tarjetas
+  </div>
+
+  <!-- ─── CATEGORY NAV ─── -->
+  <nav class="cat-nav" aria-label="Categorías del menú">
+    <div class="cat-nav-inner">
+      <a href="#antipastos" class="cat-link">Antipastos</a>
+      <a href="#pastas" class="cat-link">Pastas</a>
+      <a href="#pizzas" class="cat-link">Pizzas</a>
+      <a href="#risottos" class="cat-link">Risottos</a>
+      <a href="#ensaladas" class="cat-link">Ensaladas</a>
+      <a href="#carnes" class="cat-link">Carnes</a>
+      <a href="#mariscos" class="cat-link">Mariscos</a>
+      <a href="#postres" class="cat-link">Postres</a>
+      <a href="#bebidas" class="cat-link">Bebidas</a>
+      <a href="#cafe" class="cat-link">Café</a>
+    </div>
+  </nav>
+
+  <!-- ─── MENU BODY ─── -->
+  <main class="menu-body">
+
+    <!-- ANTIPASTOS -->
+    <section class="category" id="antipastos" aria-labelledby="h-antipastos">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🫒</div>
+        <div>
+          <h2 class="category-name" id="h-antipastos">Antipastos</h2>
+          <p class="category-desc">Para abrir el apetito — y prepararte para lo que viene</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Pan con mantequilla y salsa de chile de árbol</span>
+              <span class="dish-star">🤌 Ritual de bienvenida</span>
+            </div>
+            <p class="dish-desc">Así comienza cada visita. Pan artesanal recién horneado, mantequilla suave y nuestra salsa de chile de árbol de la casa. El primer bocado ya dice todo.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Antipasto della casa</span>
+            </div>
+            <p class="dish-desc">Selección de embutidos y quesos italianos, aceitunas marinadas y focaccia tostada.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Bruschetta al pomodoro</span>
+            </div>
+            <p class="dish-desc">Pan tostado al horno de leña, tomate fresco, albahaca, ajo y aceite de oliva extra virgen.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Carpaccio di manzo</span>
+            </div>
+            <p class="dish-desc">Filete de res en láminas finas, rúcula fresca, viruta de parmesano y aceite de limón.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- PASTAS -->
+    <section class="category" id="pastas" aria-labelledby="h-pastas">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🍝</div>
+        <div>
+          <h2 class="category-name" id="h-pastas">Pastas</h2>
+          <p class="category-desc">Masa fresca amasada aquí cada día — sin excepciones</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Pasta Maremonti</span>
+              <span class="dish-star">🤌 La favorita</span>
+            </div>
+            <p class="dish-desc">Camarones jumbo salteados en salsa cremosa de mariscos con un toque de brandy. La que más se repite en las reseñas. No te vayas sin pedirla.</p>
+          </div>
+        </div>
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Pasta OBAMA</span>
+              <span class="dish-star">🤌 Firma de la casa</span>
+            </div>
+            <p class="dish-desc">La receta más comentada y más misteriosa. Sabor intenso, ingredientes de la casa. Si no la probaste, no conoces La Piccola Italia.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Spaghetti a la Carbonara</span>
+            </div>
+            <p class="dish-desc">La receta romana auténtica: yema de huevo, guanciale, pecorino romano y pimienta negra recién molida. Sin crema, como debe ser.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Penne a la Ñorcina</span>
+              <span class="dish-star">Muy elogiada</span>
+            </div>
+            <p class="dish-desc">Salchicha italiana, crema, trufa y parmesano. Cremosa, abundante y reconfortante.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Spaghetti al Pesto</span>
+            </div>
+            <p class="dish-desc">Pesto de albahaca genovesa molido en casa con piñones y parmesano reggiano.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Linguini all'Amatriciana</span>
+            </div>
+            <p class="dish-desc">Guanciale crujiente, tomate San Marzano, pecorino romano y un toque de chile.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Pasta Gorgonzola</span>
+            </div>
+            <p class="dish-desc">Salsa de gorgonzola y queso azul con nueces tostadas y un hilo de miel. Intenso y elegante.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Fettuccini Alfredo</span>
+            </div>
+            <p class="dish-desc">Mantequilla europea, crema y parmesano envejecido. Sencillo, clásico, imposible de mejorar.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Spaghetti al Pomodoro</span>
+            </div>
+            <p class="dish-desc">Salsa de tomate fresco, albahaca y ajo. La pasta más honesta del menú — y una de las mejores.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Penne Puttanesca</span>
+            </div>
+            <p class="dish-desc">Tomate, aceitunas negras, alcaparras, anchoas y peperoncino. Carácter mediterráneo en cada tenedor.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Lasaña Boloñesa</span>
+            </div>
+            <p class="dish-desc">Capas de pasta fresca, ragú de carne, bechamel y parmesano gratinado. La receta que tarda horas en hacerse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- PIZZAS -->
+    <section class="category" id="pizzas" aria-labelledby="h-pizzas">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🍕</div>
+        <div>
+          <h2 class="category-name" id="h-pizzas">Pizzas</h2>
+          <p class="category-desc">Horno de leña · masa madre artesanal</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Margherita</span></div>
+            <p class="dish-desc">Tomate San Marzano, mozzarella fior di latte y albahaca fresca. La base perfecta.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Quattro Formaggi</span></div>
+            <p class="dish-desc">Mozzarella, gorgonzola, fontina y parmesano. Cuatro quesos, una sola decisión correcta.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Napolitana</span></div>
+            <p class="dish-desc">Tomate, anchoas, aceitunas negras, alcaparras y orégano. Mediterránea pura.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Al Prosciutto</span></div>
+            <p class="dish-desc">Jamón de Parma, rúcula fresca, mozzarella y parmesano. El prosciutto se sirve en frío sobre la pizza caliente.</p>
+          </div>
+        </div>
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Pizza del Chef</span>
+              <span class="dish-star">Pregunta al mesero</span>
+            </div>
+            <p class="dish-desc">Creación especial según temporada e ingredientes del día. Siempre vale la pena.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- RISOTTOS -->
+    <section class="category" id="risottos" aria-labelledby="h-risottos">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🍚</div>
+        <div>
+          <h2 class="category-name" id="h-risottos">Risottos</h2>
+          <p class="category-desc">Arroz arborio · cocción lenta · sin prisa</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Risotto della casa</span>
+              <span class="dish-star">🤌 Recomendado</span>
+            </div>
+            <p class="dish-desc">Arroz arborio cremoso con ingredientes de temporada. La receta cambia, la calidad no. Tiempo de preparación: ~20 min.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Risotto ai funghi</span></div>
+            <p class="dish-desc">Mezcla de hongos silvestres, mantequilla, vino blanco seco y parmesano. Terroso y profundo.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Risotto ai frutti di mare</span></div>
+            <p class="dish-desc">Camarones, mejillones, calamar y almejas en caldo de mariscos artesanal y vino blanco.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- ENSALADAS -->
+    <section class="category" id="ensaladas" aria-labelledby="h-ensaladas">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🥗</div>
+        <div>
+          <h2 class="category-name" id="h-ensaladas">Ensaladas</h2>
+          <p class="category-desc">Frescas, ligeras, con ingredientes de temporada</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Ensalada Caprese</span></div>
+            <p class="dish-desc">Tomate jitomate, mozzarella fresca, albahaca, aceite de oliva y vinagre balsámico de Módena.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Ensalada César estilo italiano</span></div>
+            <p class="dish-desc">Lechuga romana, aderezo César casero, crutones artesanales y parmesano en láminas.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Ensalada della casa</span></div>
+            <p class="dish-desc">Mix de lechugas, tomates cherry, aceitunas, pepino y vinagreta de hierbas frescas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- CARNES -->
+    <section class="category" id="carnes" aria-labelledby="h-carnes">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🥩</div>
+        <div>
+          <h2 class="category-name" id="h-carnes">Carnes</h2>
+          <p class="category-desc">Cortes y preparaciones de cocina italiana clásica</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Pollo al Marsala</span></div>
+            <p class="dish-desc">Pechuga de pollo en reducción de vino Marsala con champiñones y hierbas frescas.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Escalopa Milanesa</span></div>
+            <p class="dish-desc">Filete de res empanizado a la milanese, crujiente por fuera, con ensalada de rúcula y limón.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Carne al vino tinto</span></div>
+            <p class="dish-desc">Corte de res braseado lentamente con reducción de vino tinto, romero y ajo. De los que se hacen de madrugada para la tarde.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- MARISCOS -->
+    <section class="category" id="mariscos" aria-labelledby="h-mariscos">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🦐</div>
+        <div>
+          <h2 class="category-name" id="h-mariscos">Mariscos</h2>
+          <p class="category-desc">Del mar a la sartén — frescos y sin complicaciones</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Gamberi aglio e olio</span></div>
+            <p class="dish-desc">Camarones jumbo salteados con ajo, aceite de oliva, peperoncino y perejil fresco. Simple y brutal.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Frutti di mare</span></div>
+            <p class="dish-desc">Combinación de camarones, mejillones, calamar y almejas en salsa de tomate o al blanco. Elige tu versión.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Filete al limone</span></div>
+            <p class="dish-desc">Filete de pescado fresco con salsa de limón, alcaparras y mantequilla de hierbas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- POSTRES -->
+    <section class="category" id="postres" aria-labelledby="h-postres">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🍮</div>
+        <div>
+          <h2 class="category-name" id="h-postres">Postres</h2>
+          <p class="category-desc">Por algo la gente quedan con ganas de regresar</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Tiramisú</span>
+              <span class="dish-star">🤌 El más recomendado</span>
+            </div>
+            <p class="dish-desc">Savoiardi empapados en espresso, mascarpone batido a mano y cacao amargo. Hecho aquí, sin excusas. El postre que más aparece en cada reseña.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Affogato</span></div>
+            <p class="dish-desc">Una bola de helado de vainilla ahogada en espresso caliente. Simple, perfecto, italiano.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Helado artesanal</span></div>
+            <p class="dish-desc">Gelato preparado en casa. Sabores del día — pregunta a tu mesero.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Flan della casa</span></div>
+            <p class="dish-desc">Flan casero con caramelo de naranja y un toque de licor de almendra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- BEBIDAS -->
+    <section class="category" id="bebidas" aria-labelledby="h-bebidas">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">🍷</div>
+        <div>
+          <h2 class="category-name" id="h-bebidas">Bebidas</h2>
+          <p class="category-desc">Desde vinos de la casa hasta cócteles sin alcohol muy elogiados</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Vino de la casa</span></div>
+            <p class="dish-desc">Tinto o blanco. Copa o botella. El maridaje perfecto para tu pasta o pizza.</p>
+          </div>
+        </div>
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Carajillo</span>
+              <span class="dish-star">Muy pedido</span>
+            </div>
+            <p class="dish-desc">Amplia variedad — clásico con licor 43, de avellana, de amaretto y más. Pregunta las opciones del día.</p>
+          </div>
+        </div>
+        <div class="dish-item featured">
+          <div class="dish-left">
+            <div class="dish-title-row">
+              <span class="dish-title">Cócteles de la casa</span>
+              <span class="dish-star">Sin alcohol</span>
+            </div>
+            <p class="dish-desc">Las bebidas sin alcohol de la casa son muy elogiadas en reseñas. Opciones frescas y originales hechas aquí.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Sangría</span></div>
+            <p class="dish-desc">Vino tinto macerado con frutas y especias. Se sirve fría, perfecta para compartir.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Limonada</span></div>
+            <p class="dish-desc">Natural, con limones frescos, azúcar y hierbabuena.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Pan fermentado</span></div>
+            <p class="dish-desc">Bebida fermentada artesanal de la casa. Única — no la encontrarás en otro lado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-divider" aria-hidden="true"><div class="cat-divider-line"></div><div class="cat-divider-dot"></div><div class="cat-divider-line"></div></div>
+
+    <!-- CAFÉ -->
+    <section class="category" id="cafe" aria-labelledby="h-cafe">
+      <div class="category-header">
+        <div class="category-icon" aria-hidden="true">☕</div>
+        <div>
+          <h2 class="category-name" id="h-cafe">Café</h2>
+          <p class="category-desc">Para cerrar bien — o para empezar de nuevo</p>
+        </div>
+      </div>
+      <div class="dish-list">
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Espresso</span></div>
+            <p class="dish-desc">Doble shot de café de especialidad. La base de todo lo que viene después.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Cappuccino</span></div>
+            <p class="dish-desc">Espresso, leche vaporizada y espuma sedosa. Servido en taza precalentada.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Americano</span></div>
+            <p class="dish-desc">Espresso con agua caliente. Largo, limpio, para los que disfrutan sin prisa.</p>
+          </div>
+        </div>
+        <div class="dish-item">
+          <div class="dish-left">
+            <div class="dish-title-row"><span class="dish-title">Café Latte</span></div>
+            <p class="dish-desc">Espresso con leche vaporizada suave y poca espuma.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="menu-footer">
+      <p class="menu-footer-note">
+        <strong>Solo efectivo</strong> · Precios $150–$350 MXN por persona · Mar–Dom 1:00–7:00 PM<br>
+        Fray Manuel Navarrete 53, Centro Histórico, Morelia · Tel. 443 321 4545
+      </p>
+      <div class="menu-footer-actions">
+        <a href="https://wa.me/524433214545?text=Hola%2C+quiero+hacer+una+reservaci%C3%B3n+en+La+Piccola+Italia"
+           class="footer-btn footer-btn-wa" target="_blank" rel="noopener noreferrer"
+           aria-label="Reservar por WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0C5.373 0 0 5.373 0 12c0 2.123.552 4.116 1.52 5.845L0 24l6.335-1.501A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0"/>
+          </svg>
+          Reservar Mesa
+        </a>
+        <a href="index.html" class="footer-btn footer-btn-back">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Volver al sitio
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight active category in nav on scroll
+    const sections = document.querySelectorAll('.category');
+    const links = document.querySelectorAll('.cat-link');
+    const catNav = document.querySelector('.cat-nav');
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          links.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+          });
+          // Auto-scroll nav to active link
+          const activeLink = catNav.querySelector('.cat-link.active');
+          if (activeLink) {
+            const navRect = catNav.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            const offset = linkRect.left - navRect.left - navRect.width / 2 + linkRect.width / 2;
+            catNav.scrollBy({ left: offset, behavior: 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+
+    sections.forEach(s => io.observe(s));
+
+    // Smooth scroll for nav links
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          const offset = 92 + 44; // header + cat-nav height
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

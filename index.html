@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spaghetteria La Piccola Italia — Centro Histórico, Morelia</title>
+  <meta name="description" content="Pasta fresca artesanal, pizza de horno de leña y risottos auténticos en el Centro Histórico de Morelia. 4.7★ en Google. Assaggia la differenza." />
+  <meta property="og:title" content="Spaghetteria La Piccola Italia — Morelia" />
+  <meta property="og:description" content="Pasta fresca artesanal, pizza de horno de leña y risottos auténticos en el Centro Histórico de Morelia." />
+  <meta property="og:image" content="https://enam-cdn.carta.menu/storage/media/company_gallery/139184501/conversions/contribution_gallery.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       oklch(97% 0.015 75);
+      --cream-dark:  oklch(93% 0.02 75);
+      --espresso:    oklch(18% 0.04 40);
+      --espresso-soft: oklch(30% 0.04 40);
+      --terracotta:  oklch(52% 0.14 35);
+      --terra-hover: oklch(57% 0.13 35);
+      --terra-light: oklch(92% 0.04 35);
+      --gold:        oklch(68% 0.10 80);
+      --gold-light:  oklch(88% 0.06 80);
+      --surface:     oklch(94.5% 0.018 75);
+      --border:      oklch(88% 0.025 75);
+      --border-dark: oklch(80% 0.03 75);
+      --white:       oklch(99% 0.005 75);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Lora', Georgia, serif;
+      --font-ui:      'DM Sans', system-ui, sans-serif;
+
+      --container: 1200px;
+      --section-py: clamp(4rem, 8vw, 7rem);
+      --gap: clamp(1rem, 3vw, 2rem);
+
+      scroll-behavior: smooth;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--espresso);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITIES ─── */
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--espresso);
+      margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .ornament-diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1.75rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      border: none;
+      outline: none;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--terra-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px oklch(52% 0.14 35 / 0.3);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.7);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--terracotta);
+      border: 1.5px solid var(--terracotta);
+    }
+    .btn-outline:hover {
+      background: var(--terra-light);
+      transform: translateY(-1px);
+    }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal.visible { opacity: 1; transform: none; transition: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ─── HEADER / NAV ─── */
+    #site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: oklch(97% 0.015 75 / 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #site-header.scrolled {
+      border-bottom-color: var(--border);
+      box-shadow: 0 2px 24px oklch(18% 0.04 40 / 0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-main {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--espresso);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo-sub {
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 0.825rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--espresso-soft);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .nav-cta { flex-shrink: 0; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--espresso);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem 2rem;
+      z-index: 99;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-ui);
+      font-size: 1.05rem;
+      color: var(--espresso);
+      text-decoration: none;
+      display: block;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    @media (max-width: 767px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-drawer { display: block; }
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 50%, oklch(52% 0.14 35 / 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 20%, oklch(68% 0.10 80 / 0.10) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 100% at 50% 100%, oklch(14% 0.03 40 / 0.6) 0%, transparent 70%),
+        oklch(13% 0.035 38);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z' fill='none' stroke='rgba(255,255,255,0.018)' stroke-width='0.5'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 60%,
+        oklch(13% 0.035 38 / 0.5) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 820px;
+      padding-inline: 1.5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.38s forwards;
+    }
+
+    .hero-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.52s forwards;
+    }
+
+    .hero-ornament-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.4));
+    }
+
+    .hero-ornament-line.right {
+      background: linear-gradient(to left, transparent, rgba(255,255,255,0.4));
+    }
+
+    .hero-ornament svg { opacity: 0.6; }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      line-height: 1.7;
+      color: rgba(255,255,255,0.78);
+      max-width: 540px;
+      margin: 0 auto 2.25rem;
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.65s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.78s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.4s forwards;
+    }
+
+    .hero-scroll-text {
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .hero-scroll-arrow {
+      width: 20px;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    /* ─── NOSOTROS ─── */
+    #nosotros {
+      padding-block: var(--section-py);
+      background: var(--cream);
+    }
+
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(3rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .nosotros-grid { grid-template-columns: 58fr 42fr; }
+    }
+
+    .nosotros-text p {
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      line-height: 1.85;
+      color: var(--espresso-soft);
+      margin-bottom: 1.25rem;
+    }
+
+    .nosotros-text p:last-of-type { margin-bottom: 2rem; }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.75rem 1.25rem;
+      font-family: var(--font-ui);
+    }
+
+    .rating-stars {
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .rating-number {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--espresso);
+      line-height: 1;
+    }
+
+    .rating-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border-dark);
+    }
+
+    .rating-text {
+      font-size: 0.8rem;
+      line-height: 1.3;
+      color: var(--espresso-soft);
+    }
+
+    .nosotros-deco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vintage-frame {
+      position: relative;
+      width: clamp(220px, 35vw, 320px);
+      aspect-ratio: 3/4;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .vintage-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid oklch(68% 0.10 80 / 0.35);
+      pointer-events: none;
+    }
+
+    .vintage-frame-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+
+    .vintage-frame-corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .vintage-frame-corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .vintage-frame-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .vintage-frame-corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .vintage-address {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(4rem, 10vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--terracotta);
+      opacity: 0.9;
+    }
+
+    .vintage-street {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.5rem;
+    }
+
+    .vintage-city {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--espresso-soft);
+      margin-top: 0.25rem;
+    }
+
+    /* ─── HIGHLIGHTS STRIP ─── */
+    #highlights {
+      background: var(--espresso);
+      padding-block: clamp(2rem, 4vw, 3rem);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-right: 1px solid oklch(99% 0.005 75 / 0.08);
+    }
+
+    .highlight-item:last-child { border-right: none; }
+
+    @media (max-width: 640px) {
+      .highlight-item { border-right: none; border-bottom: 1px solid oklch(99% 0.005 75 / 0.08); }
+      .highlight-item:last-child { border-bottom: none; }
+    }
+
+    .highlight-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .highlight-label {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .highlight-value {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    /* ─── MENU ─── */
+    #menu {
+      padding-block: var(--section-py);
+      background: var(--surface);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    /* Hide leftover tab panels — content moved to menu.html */
+    .tab-panel, [id^="panel-"] { display: none !important; }
+    .menu-note { display: none !important; }
+
+    /* ─── MENU CTA BLOCK ─── */
+    .menu-cta-block {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--cream);
+      overflow: hidden;
+    }
+
+    .menu-cta-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      flex-wrap: wrap;
+    }
+
+    .menu-cta-icon {
+      font-size: 3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .menu-cta-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .menu-cta-text h3 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-cta-text p {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: var(--espresso-soft);
+    }
+
+    .menu-cta-btn {
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      padding: 0.875rem 1.75rem;
+    }
+
+    .menu-cta-qr-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem clamp(1.5rem, 4vw, 2.5rem);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--espresso-soft);
+    }
+
+    /* ─── SOCIAL SECTION ─── */
+    #social {
+      padding-block: var(--section-py);
+      background: var(--espresso);
+      text-align: center;
+    }
+
+    .social-section-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .social-section-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+
+    .social-section-sub {
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 1.8vw, 1rem);
+      color: rgba(255,255,255,0.55);
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    .social-cards {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem 2.5rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      min-width: 200px;
+    }
+
+    .social-card:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.22);
+      transform: translateY(-3px);
+    }
+
+    .social-card:active { transform: translateY(0); }
+
+    .social-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-card-icon.instagram {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+
+    .social-card-icon.facebook {
+      background: #1877f2;
+    }
+
+    .social-card-icon.whatsapp {
+      background: #25D366;
+    }
+
+    .social-card-handle {
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .social-card-meta {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: -0.5rem;
+    }
+
+    /* ─── GALERIA ─── */
+    #galeria {
+      padding-block: var(--section-py);
+      background: var(--cream);
+    }
+
+    .galeria-header {
+      text-align: center;
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(0.5rem, 1.5vw, 1rem);
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: span 7; }
+    .gallery-item:nth-child(2) { grid-column: span 5; }
+    .gallery-item:nth-child(3) { grid-column: span 4; }
+    .gallery-item:nth-child(4) { grid-column: span 4; }
+    .gallery-item:nth-child(5) { grid-column: span 4; }
+
+    @media (max-width: 767px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(n) { grid-column: span 1; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(2) { grid-column: span 1; }
+    }
+
+    .gallery-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .gallery-item:nth-child(1) .gallery-img { aspect-ratio: 16/9; }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12,6,2,0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+
+    .gallery-overlay svg {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay { background: rgba(12,6,2,0.45); }
+    .gallery-item:hover .gallery-overlay svg { opacity: 1; transform: scale(1); }
+    .gallery-item:hover .gallery-img { transform: scale(1.06); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5,2,1,0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 2px;
+      animation: lbOpen 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    @keyframes lbOpen {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--white);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-close:hover { background: rgba(255,255,255,0.12); }
+
+    /* ─── MAPA ─── */
+    #mapa {
+      padding-block: var(--section-py);
+      background: var(--surface);
+    }
+
+    .mapa-header {
+      text-align: center;
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .mapa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .mapa-grid { grid-template-columns: 63fr 37fr; }
+    }
+
+    .mapa-iframe-wrap {
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      line-height: 0;
+    }
+
+    .mapa-iframe-wrap iframe {
+      width: 100%;
+      height: clamp(300px, 50vw, 450px);
+      border: none;
+      display: block;
+    }
+
+    .mapa-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mapa-info-item {
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+    }
+
+    .mapa-info-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--terra-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--terracotta);
+    }
+
+    .mapa-info-text strong {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--espresso-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    .mapa-info-text span {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--espresso);
+      line-height: 1.5;
+    }
+
+    .parking-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      background: var(--surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 0.25rem 0.6rem;
+      color: var(--espresso-soft);
+      margin-top: 0.4rem;
+    }
+
+    /* ─── HORARIOS / CONTACTO ─── */
+    #contacto {
+      padding-block: var(--section-py);
+      background: var(--cream);
+    }
+
+    .contacto-header {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    @media (min-width: 768px) {
+      .contacto-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .contacto-block-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .horario-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+    }
+
+    .horario-day { color: var(--espresso-soft); }
+
+    .horario-time {
+      font-weight: 500;
+      color: var(--espresso);
+    }
+
+    .badge-closed {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: oklch(55% 0.18 25 / 0.12);
+      color: oklch(42% 0.15 25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .badge-open {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: oklch(55% 0.14 155 / 0.12);
+      color: oklch(40% 0.12 155);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .warning-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: oklch(75% 0.08 80 / 0.15);
+      border: 1px solid oklch(68% 0.10 80 / 0.4);
+      border-radius: 2px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: oklch(45% 0.08 75);
+      line-height: 1.6;
+    }
+
+    .warning-box strong { color: oklch(35% 0.08 70); font-weight: 500; }
+
+    .cash-only {
+      margin-top: 1rem;
+      padding: 0.85rem 1.25rem;
+      background: oklch(52% 0.14 35 / 0.07);
+      border: 1px solid oklch(52% 0.14 35 / 0.3);
+      border-radius: 2px;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: var(--espresso-soft);
+      line-height: 1.5;
+    }
+
+    .cash-only strong { color: var(--terracotta); font-weight: 500; }
+
+    .contacto-info-item {
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contacto-info-item:last-of-type { border-bottom: none; }
+
+    .contacto-info-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--terracotta);
+    }
+
+    .contacto-info-text a {
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      color: var(--espresso);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .contacto-info-text a:hover { color: var(--terracotta); }
+
+    .contacto-info-text small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--espresso-soft);
+      margin-top: 0.15rem;
+    }
+
+    .wa-cta-wrap {
+      margin-top: 2rem;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 1rem 1.5rem;
+      background: #25D366;
+      color: #fff;
+      border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .wa-btn:hover {
+      background: #128C7E;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37,211,102,0.35);
+    }
+
+    .wa-btn:active { transform: scale(0.98); }
+
+    /* Horario destacado */
+    .horario-featured {
+      background: var(--espresso);
+      border-radius: 3px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .horario-featured-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .horario-featured-day {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.3rem;
+    }
+
+    .horario-featured-time {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .horario-lunes {
+      background: oklch(55% 0.18 25 / 0.12);
+      border: 1px solid oklch(55% 0.18 25 / 0.25);
+      border-radius: 3px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--espresso);
+      padding-block: clamp(3rem, 5vw, 4rem);
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        grid-template-columns: auto 1fr auto;
+        text-align: left;
+        align-items: start;
+      }
+    }
+
+    .footer-logo-main {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--white);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-logo-slogan {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      list-style: none;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) { .footer-links { justify-content: flex-start; padding-top: 0.25rem; } }
+
+    .footer-links a {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover { color: rgba(255,255,255,0.9); }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) { .footer-social { justify-content: flex-end; } }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+    }
+
+    .footer-bottom span, .footer-bottom a {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-bottom a { text-decoration: none; transition: color 0.2s ease; cursor: pointer; }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ─── WHATSAPP FAB ─── */
+    .wa-fab {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 2px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s ease, background 0.2s ease;
+      color: #fff;
+    }
+
+    .wa-fab:hover {
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.5), 0 4px 12px rgba(0,0,0,0.2);
+      background: #1ebe59;
+    }
+
+    .wa-fab:active { transform: scale(0.96); }
+
+    .wa-fab-tooltip {
+      position: absolute;
+      right: 100%;
+      margin-right: 0.75rem;
+      background: var(--espresso);
+      color: var(--white);
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      padding: 0.4rem 0.75rem;
+      border-radius: 3px;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .wa-fab:hover .wa-fab-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ HEADER ════════ -->
+  <header id="site-header" role="banner">
+    <div class="container">
+      <nav class="nav-inner" role="navigation" aria-label="Navegación principal">
+        <a href="#hero" class="nav-logo" aria-label="La Piccola Italia, inicio">
+          <span class="nav-logo-main">La Piccola Italia</span>
+          <span class="nav-logo-sub">Morelia · Centro Histórico</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#social">Redes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="https://wa.me/524433214545?text=Hola%2C+quiero+hacer+una+reservaci%C3%B3n+en+La+Piccola+Italia"
+           class="btn btn-primary nav-cta"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Reservar mesa por WhatsApp">
+          Reservar Mesa
+        </a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#mapa">Ubicación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="https://wa.me/524433214545?text=Hola%2C+quiero+hacer+una+reservaci%C3%B3n+en+La+Piccola+Italia"
+         class="btn btn-primary" style="width:100%; justify-content:center;"
+         target="_blank" rel="noopener noreferrer">
+        Reservar Mesa por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ════════ HERO ════════ -->
+    <section id="hero" aria-label="Portada">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Centro Histórico · Morelia, Michoacán</span>
+        <h1 class="hero-title">Assaggia la<br>differenza</h1>
+        <div class="hero-ornament" aria-hidden="true">
+          <div class="hero-ornament-line"></div>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1L10.8 7.2H17L11.6 11L13.4 17.2L9 13.4L4.6 17.2L6.4 11L1 7.2H7.2L9 1Z" fill="rgba(255,255,255,0.45)"/>
+          </svg>
+          <div class="hero-ornament-line right"></div>
+        </div>
+        <p class="hero-subtitle">
+          Pasta fresca artesanal. Pizza de horno de leña.<br>
+          Cocina italiana auténtica a pasos de la Catedral.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary" style="font-size:0.9rem; padding:0.875rem 2rem;">
+            Ver el Menú
+          </a>
+          <a href="https://wa.me/524433214545?text=Hola%2C+quiero+hacer+una+reservaci%C3%B3n+en+La+Piccola+Italia"
+             class="btn btn-outline-white" style="font-size:0.9rem; padding:0.875rem 2rem;"
+             target="_blank" rel="noopener noreferrer">
+            Reservar Mesa
+          </a>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span class="hero-scroll-text">Descubrir</span>
+        <div class="hero-scroll-arrow">
+          <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+            <path d="M7 1v16M1 12l6 6 6-6" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ HIGHLIGHTS STRIP ════════ -->
+    <section id="highlights" aria-label="Puntos destacados">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-item">
+            <div class="highlight-icon">⭐</div>
+            <div class="highlight-label">Google Rating</div>
+            <div class="highlight-value">4.7 · +1,200 reseñas</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🍝</div>
+            <div class="highlight-label">Especialidad</div>
+            <div class="highlight-value">Pasta artesanal fresca</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🔥</div>
+            <div class="highlight-label">Pizza</div>
+            <div class="highlight-value">Horno de leña · masa madre</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">📍</div>
+            <div class="highlight-label">Ubicación</div>
+            <div class="highlight-value">Centro Histórico, Morelia</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">💰</div>
+            <div class="highlight-label">Precio</div>
+            <div class="highlight-value">$150 – $350 MXN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ NOSOTROS ════════ -->
+    <section id="nosotros" aria-labelledby="nosotros-heading">
+      <div class="container">
+        <div class="nosotros-grid">
+          <div class="nosotros-text">
+            <span class="eyebrow reveal">Nuestra Historia</span>
+            <h2 class="section-title reveal reveal-delay-1" id="nosotros-heading">
+              Pequeño lugar,<br>sabor de verdad
+            </h2>
+            <div class="ornament reveal reveal-delay-2" aria-hidden="true">
+              <div class="ornament-line"></div>
+              <div class="ornament-diamond"></div>
+              <div class="ornament-line"></div>
+            </div>
+            <p class="reveal reveal-delay-2">
+              En una calle tranquila del Centro Histórico de Morelia, a pasos de la Catedral, existe un pequeño rincón que huele a Italia. La Piccola Italia nació con una idea sencilla: traer la cocina italiana de verdad — sin atajos, sin salsas en frasco, sin masa congelada.
+            </p>
+            <p class="reveal reveal-delay-3">
+              Cada visita comienza igual: pan recién horneado con mantequilla y nuestra salsa de chile de árbol. Ese primer bocado ya dice todo. La pasta se amasa aquí, en casa. El horno de leña tardó años en encontrar su temperatura perfecta. El risotto se mueve sin prisa.
+            </p>
+            <p class="reveal reveal-delay-3">
+              El espacio es pequeño porque así lo queremos — íntimo, con música italiana de fondo, sin apuro. Más de 1,200 personas en Google lo dicen mejor que nosotros: 4.7 estrellas y una frase que se repite: <em>"quedan con ganas de regresar."</em>
+            </p>
+            <div class="rating-badge reveal reveal-delay-4" id="rating-badge">
+              <div>
+                <div class="rating-stars">★★★★★</div>
+              </div>
+              <div class="rating-number" id="counter-rating">0.0</div>
+              <div class="rating-divider"></div>
+              <div class="rating-text">
+                +<span id="counter-reviews">0</span> reseñas<br>en Google Maps
+              </div>
+            </div>
+          </div>
+          <div class="nosotros-deco reveal">
+            <div class="vintage-frame" aria-hidden="true">
+              <div class="vintage-frame-corner tl"></div>
+              <div class="vintage-frame-corner tr"></div>
+              <div class="vintage-frame-corner bl"></div>
+              <div class="vintage-frame-corner br"></div>
+              <div style="font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Fray Manuel Navarrete</div>
+              <div class="vintage-address">53</div>
+              <div class="vintage-street">Centro Histórico</div>
+              <div class="vintage-city">Morelia · Michoacán</div>
+              <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);width:100%;">
+                <div style="font-family:var(--font-display);font-style:italic;font-size:1rem;color:var(--espresso-soft);text-align:center;">
+                  "Assaggia la differenza"
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ MENÚ ════════ -->
+    <section id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="menu-header">
+          <span class="eyebrow reveal">La Carta</span>
+          <h2 class="section-title reveal reveal-delay-1" id="menu-heading">
+            Todo hecho aquí
+          </h2>
+          <div class="ornament reveal reveal-delay-2" style="justify-content:center;" aria-hidden="true">
+            <div class="ornament-line" style="max-width:80px;"></div>
+            <div class="ornament-diamond"></div>
+            <div class="ornament-line" style="max-width:80px;"></div>
+          </div>
+        </div>
+
+        <!-- CTA al menú completo -->
+        <div class="menu-cta-block reveal reveal-delay-1">
+          <div class="menu-cta-inner">
+            <div class="menu-cta-icon" aria-hidden="true">🍝</div>
+            <div class="menu-cta-text">
+              <h3>Antipastos · Pastas · Pizzas · Risottos</h3>
+              <p>Ensaladas · Carnes · Mariscos · Postres · Bebidas · Café</p>
+            </div>
+            <a href="menu.html" class="btn btn-primary menu-cta-btn" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+              </svg>
+              Ver Menú Completo
+            </a>
+          </div>
+          <div class="menu-cta-qr-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/>
+            </svg>
+            Disponible como QR para mesas
+          </div>
+        </div>
+
+
+        <!-- CONTENIDO EN menu.html -->
+        <div style="display:none" id="panel-antipastos">
+          <div class="dishes-grid">
+            <div class="dish-card featured">
+              <span class="dish-badge">🤌 Favorito</span>
+              <div class="dish-name">Pan con mantequilla y chile de árbol</div>
+              <div class="dish-desc">Nuestro ritual de bienvenida. Pan artesanal con mantequilla y salsa picante de chile de árbol — el primer bocado que lo dice todo.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Antipasto della casa</div>
+              <div class="dish-desc">Selección de embutidos y quesos italianos importados, aceitunas y focaccia.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Bruschetta al pomodoro</div>
+              <div class="dish-desc">Pan tostado, tomate fresco, albahaca, ajo y aceite de oliva extra virgen.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Carpaccio di manzo</div>
+              <div class="dish-desc">Filete de res en láminas finas, rúcula, parmesano y aceite de limón.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:none" id="panel-pastas">
+          <div class="dishes-grid">
+            <div class="dish-card featured">
+              <span class="dish-badge">🤌 Favorito</span>
+              <div class="dish-name">Pasta Maremonti</div>
+              <div class="dish-desc">La favorita de la casa. Camarones salteados en salsa cremosa de mariscos con toque de brandy. Pídela — no te arrepentirás.</div>
+            </div>
+            <div class="dish-card featured">
+              <span class="dish-badge">🤌 Firma</span>
+              <div class="dish-name">Pasta OBAMA</div>
+              <div class="dish-desc">La receta más comentada. Firma exclusiva de la casa — sabor intenso, ingredientes secretos. Si no la probaste, no conoces La Piccola Italia.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Spaghetti a la Carbonara</div>
+              <div class="dish-desc">La receta romana auténtica: huevo, guanciale, pecorino romano y pimienta negra. Sin crema, como debe ser.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Penne a la Ñorcina</div>
+              <div class="dish-desc">Salchicha italiana, crema, trufa y parmesano. Cremosa, abundante y muy elogiada por nuestros clientes.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Spaghetti al Pesto</div>
+              <div class="dish-desc">Pesto de albahaca genovesa molido en casa, piñones y parmesano reggiano.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Linguini all'Amatriciana</div>
+              <div class="dish-desc">Guanciale, tomate San Marzano, pecorino y un toque de chile.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Pasta Gorgonzola</div>
+              <div class="dish-desc">Salsa de gorgonzola y queso azul, nueces y un toque de miel. Intenso y elegante.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Fettuccini Alfredo</div>
+              <div class="dish-desc">Mantequilla, crema y parmesano envejecido. Sencillo, clásico e imposible de superar.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Spaghetti al Pomodoro</div>
+              <div class="dish-desc">Salsa de tomate fresco, albahaca y ajo. La pasta más honesta del menú.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Penne Puttanesca</div>
+              <div class="dish-desc">Tomate, aceitunas negras, alcaparras, anchoas y peperoncino. Carácter mediterráneo en cada tenedor.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Lasaña Boloñesa</div>
+              <div class="dish-desc">Capas de pasta fresca, ragú de carne, bechamel y parmesano gratinado. La receta que tarda horas en hacerse.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pizzas -->
+        <div class="tab-panel" id="panel-pizzas" role="tabpanel" aria-labelledby="tab-pizzas">
+          <div class="dishes-grid">
+            <div class="dish-card">
+              <div class="dish-name">Margherita</div>
+              <div class="dish-desc">Tomate San Marzano, mozzarella fior di latte y albahaca fresca. La base de todo.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Quattro Formaggi</div>
+              <div class="dish-desc">Mozzarella, gorgonzola, fontina y parmesano. Cuatro quesos, una sola decisión correcta.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Napolitana</div>
+              <div class="dish-desc">Tomate, anchoas, aceitunas negras, alcaparras y orégano. Sabores del Mediterráneo en masa madre.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Al Prosciutto</div>
+              <div class="dish-desc">Jamón de Parma, rúcula fresca, mozzarella y parmesano. Se sirve con el prosciutto en frío.</div>
+            </div>
+            <div class="dish-card featured">
+              <span class="dish-badge">Preguntar</span>
+              <div class="dish-name">Pizza del Chef</div>
+              <div class="dish-desc">Creación especial según temporada. Pregunta a tu mesero — vale siempre la pena.</div>
+            </div>
+          </div>
+          <p style="margin-top:1.25rem;font-family:var(--font-ui);font-size:0.82rem;color:var(--espresso-soft);">
+            Todas nuestras pizzas se hornean en horno de leña con masa madre artesanal.
+          </p>
+        </div>
+
+        <!-- Risottos -->
+        <div class="tab-panel" id="panel-risottos" role="tabpanel" aria-labelledby="tab-risottos">
+          <div class="dishes-grid">
+            <div class="dish-card featured">
+              <span class="dish-badge">🤌 Favorito</span>
+              <div class="dish-name">Risotto della casa</div>
+              <div class="dish-desc">Arroz arborio cremoso con ingredientes de temporada. La receta cambia, la calidad no.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Risotto ai funghi</div>
+              <div class="dish-desc">Mezcla de hongos silvestres, mantequilla, vino blanco y parmesano. Terroso y profundo.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Risotto ai frutti di mare</div>
+              <div class="dish-desc">Camarones, mejillones, calamar y almejas en base de caldo de mariscos y vino blanco.</div>
+            </div>
+          </div>
+          <p style="margin-top:1.25rem;font-family:var(--font-ui);font-size:0.82rem;color:var(--espresso-soft);">
+            Todos los risottos se preparan con arroz arborio y caldo artesanal. Tiempo de preparación: 20 min.
+          </p>
+        </div>
+
+        <!-- Ensaladas -->
+        <div class="tab-panel" id="panel-ensaladas" role="tabpanel" aria-labelledby="tab-ensaladas">
+          <div class="dishes-grid">
+            <div class="dish-card">
+              <div class="dish-name">Ensalada Caprese</div>
+              <div class="dish-desc">Tomate jitomate, mozzarella fresca, albahaca, aceite de oliva y vinagre balsámico de Módena.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Ensalada César estilo italiano</div>
+              <div class="dish-desc">Lechuga romana, aderezo César casero, crutones artesanales y parmesano en láminas.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Ensalada della casa</div>
+              <div class="dish-desc">Mix de lechugas, tomates cherry, aceitunas, pepino y vinagreta de hierbas.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carnes -->
+        <div class="tab-panel" id="panel-carnes" role="tabpanel" aria-labelledby="tab-carnes">
+          <div class="dishes-grid">
+            <div class="dish-card">
+              <div class="dish-name">Pollo al Marsala</div>
+              <div class="dish-desc">Pechuga de pollo en salsa de vino Marsala con champiñones y hierbas frescas.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Escalopa Milanesa</div>
+              <div class="dish-desc">Filete de res empanizado a la milanese, con ensalada de rúcula y limón.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Carne al vino tinto</div>
+              <div class="dish-desc">Corte de res braseado lentamente con reducción de vino tinto, romero y ajo.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mariscos -->
+        <div class="tab-panel" id="panel-mariscos" role="tabpanel" aria-labelledby="tab-mariscos">
+          <div class="dishes-grid">
+            <div class="dish-card">
+              <div class="dish-name">Gamberi aglio e olio</div>
+              <div class="dish-desc">Camarones jumbo salteados con ajo, aceite de oliva, peperoncino y perejil fresco.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Frutti di mare</div>
+              <div class="dish-desc">Combinación de camarones, mejillones, calamar y almejas en salsa de tomate o al blanco.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Filete al limone</div>
+              <div class="dish-desc">Filete de pescado fresco con salsa de limón, alcaparras y mantequilla de hierbas.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postres -->
+        <div class="tab-panel" id="panel-postres" role="tabpanel" aria-labelledby="tab-postres">
+          <div class="dishes-grid">
+            <div class="dish-card featured">
+              <span class="dish-badge">🤌 El mejor</span>
+              <div class="dish-name">Tiramisú</div>
+              <div class="dish-desc">El postre más recomendado de la casa, siempre. Savoiardi, mascarpone, espresso y cacao. Hecho aquí, sin excusas.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Affogato</div>
+              <div class="dish-desc">Bola de helado de vainilla ahogada en espresso caliente. Simple, perfecto, italiano.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Helado artesanal</div>
+              <div class="dish-desc">Gelato preparado en casa. Sabores del día, pregunta a tu mesero.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Flan della casa</div>
+              <div class="dish-desc">Flan casero con caramelo de naranja y un toque de licor de almendra.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bebidas -->
+        <div class="tab-panel" id="panel-bebidas" role="tabpanel" aria-labelledby="tab-bebidas">
+          <div class="dishes-grid">
+            <div class="dish-card">
+              <div class="dish-name">Vino de la casa</div>
+              <div class="dish-desc">Tinto o blanco. Copa o botella. El maridaje perfecto para tu pasta o pizza.</div>
+            </div>
+            <div class="dish-card featured">
+              <span class="dish-badge">Muy pedido</span>
+              <div class="dish-name">Carajillo</div>
+              <div class="dish-desc">Amplia variedad — clásico con licor 43, de avellana, de amaretto y más. Pregunta las opciones del día.</div>
+            </div>
+            <div class="dish-card featured">
+              <span class="dish-badge">Sin alcohol</span>
+              <div class="dish-name">Cócteles de la casa</div>
+              <div class="dish-desc">Bebidas sin alcohol muy elogiadas en reseñas. Opciones frescas y originales hechas aquí.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Sangría</div>
+              <div class="dish-desc">Vino tinto macerado con frutas y especias. Se sirve fría, perfecta para dos.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Limonada</div>
+              <div class="dish-desc">Natural, con limones frescos, azúcar y hierbabuena. Opción sin alcohol refrescante.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Pan fermentado</div>
+              <div class="dish-desc">Bebida fermentada artesanal de la casa. Única — no la encontrarás en otro lado.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Café -->
+        <div class="tab-panel" id="panel-cafe" role="tabpanel" aria-labelledby="tab-cafe">
+          <div class="dishes-grid">
+            <div class="dish-card">
+              <div class="dish-name">Espresso</div>
+              <div class="dish-desc">Doble shot de café de especialidad. La base de todo lo que viene después.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Cappuccino</div>
+              <div class="dish-desc">Espresso, leche vaporizada y espuma sedosa. Servido en taza precalentada.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Americano</div>
+              <div class="dish-desc">Espresso con agua caliente. Largo, limpio, para los que disfrutan sin prisa.</div>
+            </div>
+            <div class="dish-card">
+              <div class="dish-name">Café Latte</div>
+              <div class="dish-desc">Espresso con leche vaporizada suave y poca espuma. Para quienes prefieren algo más cremoso.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-note reveal">
+          <strong>Precios:</strong> $150 – $350 MXN por persona aprox. &nbsp;·&nbsp;
+          <strong>Pago:</strong> Solo efectivo, no se aceptan tarjetas. &nbsp;·&nbsp;
+          🤌 = Favorito de la casa según cientos de reseñas
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ GALERÍA ════════ -->
+    <section id="galeria" aria-labelledby="galeria-heading">
+      <div class="container">
+        <div class="galeria-header">
+          <span class="eyebrow reveal">Galería</span>
+          <h2 class="section-title reveal reveal-delay-1" id="galeria-heading">La Experiencia</h2>
+          <div class="ornament reveal reveal-delay-2" style="justify-content:center;" aria-hidden="true">
+            <div class="ornament-line" style="max-width:80px;"></div>
+            <div class="ornament-diamond"></div>
+            <div class="ornament-line" style="max-width:80px;"></div>
+          </div>
+        </div>
+        <div class="gallery-grid reveal reveal-delay-1">
+          <div class="gallery-item" data-src="https://enam-cdn.carta.menu/storage/media/company_gallery/139184501/conversions/contribution_gallery.jpg" role="button" tabindex="0" aria-label="Ver imagen 1: Interior del restaurante">
+            <img src="https://enam-cdn.carta.menu/storage/media/company_gallery/139184501/conversions/contribution_gallery.jpg"
+                 alt="Interior íntimo de La Piccola Italia"
+                 class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+          </div>
+          <div class="gallery-item" data-src="https://enam-cdn.carta.menu/storage/media/company_gallery/139184504/conversions/contribution_gallery.jpg" role="button" tabindex="0" aria-label="Ver imagen 3: Bebidas">
+            <img src="https://enam-cdn.carta.menu/storage/media/company_gallery/139184504/conversions/contribution_gallery.jpg"
+                 alt="Bebidas de la casa en La Piccola Italia"
+                 class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+          </div>
+          <div class="gallery-item" data-src="https://img.carta.menu/storage/media/company_gallery/43120179/conversions/contribution_gallery.jpg" role="button" tabindex="0" aria-label="Ver imagen 4: Platillo">
+            <img src="https://img.carta.menu/storage/media/company_gallery/43120179/conversions/contribution_gallery.jpg"
+                 alt="Platillo de pasta artesanal en La Piccola Italia"
+                 class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+          </div>
+          <div class="gallery-item" data-src="https://enam-cdn.carta.menu/storage/media/company_gallery/49857853/conversions/contribution_gallery.jpg" role="button" tabindex="0" aria-label="Ver imagen 5: Platillo especial">
+            <img src="https://enam-cdn.carta.menu/storage/media/company_gallery/49857853/conversions/contribution_gallery.jpg"
+                 alt="Platillo especial de La Piccola Italia"
+                 class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen">✕</button>
+      <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+    </div>
+
+    <!-- ════════ REDES SOCIALES ════════ -->
+    <section id="social" aria-labelledby="social-heading">
+      <div class="container">
+        <span class="social-section-eyebrow reveal">Síguenos</span>
+        <h2 class="social-section-title reveal reveal-delay-1" id="social-heading">
+          Encuéntranos en redes
+        </h2>
+        <p class="social-section-sub reveal reveal-delay-2">
+          11,000 seguidores en Instagram. Pasta, pizza y momentos reales —<br>sin filtros de más, sin pretensiones.
+        </p>
+        <div class="social-cards reveal reveal-delay-2">
+          <a href="https://www.instagram.com/lapiccolamorelia/"
+             class="social-card" target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram @lapiccolamorelia">
+            <div class="social-card-icon instagram" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div class="social-card-handle">@lapiccolamorelia</div>
+            <div class="social-card-meta">11,000 seguidores · 170 publicaciones</div>
+          </a>
+          <a href="https://www.facebook.com/lapiccolamorelia/"
+             class="social-card" target="_blank" rel="noopener noreferrer"
+             aria-label="Facebook lapiccolamorelia">
+            <div class="social-card-icon facebook" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </div>
+            <div class="social-card-handle">lapiccolamorelia</div>
+            <div class="social-card-meta">96% recomendaciones · 320 reseñas</div>
+          </a>
+          <a href="https://wa.me/524433214545?text=Hola%2C+quiero+hacer+una+reservaci%C3%B3n+en+La+Piccola+Italia"
+             class="social-card" target="_blank" rel="noopener noreferrer"
+             aria-label="WhatsApp reservaciones">
+            <div class="social-card-icon whatsapp" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0C5.373 0 0 5.373 0 12c0 2.123.552 4.116 1.52 5.845L0 24l6.335-1.501A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0"/>
+              </svg>
+            </div>
+            <div class="social-card-handle">Reservar por WhatsApp</div>
+            <div class="social-card-meta">443 321 4545 · Respuesta rápida</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ MAPA ════════ -->
+    <section id="mapa" aria-labelledby="mapa-heading">
+      <div class="container">
+        <div class="mapa-header">
+          <span class="eyebrow reveal">Ubicación</span>
+          <h2 class="section-title reveal reveal-delay-1" id="mapa-heading">¿Cómo llegar?</h2>
+          <div class="ornament reveal reveal-delay-2" style="justify-content:center;" aria-hidden="true">
+            <div class="ornament-line" style="max-width:80px;"></div>
+            <div class="ornament-diamond"></div>
+            <div class="ornament-line" style="max-width:80px;"></div>
+          </div>
+        </div>
+        <div class="mapa-grid">
+          <div class="mapa-iframe-wrap reveal">
+            <iframe
+              src="https://maps.google.com/maps?q=19.7023885,-101.1876328&z=17&output=embed"
+              title="Mapa: Spaghetteria La Piccola Italia en Morelia"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              aria-label="Mapa de ubicación del restaurante"
+            ></iframe>
+          </div>
+          <div class="mapa-info reveal reveal-delay-1">
+            <div class="mapa-info-item">
+              <div class="mapa-info-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="mapa-info-text">
+                <strong>Dirección</strong>
+                <span>Fray Manuel Navarrete 53<br>Centro Histórico, Morelia<br>Michoacán, CP 58000</span>
+              </div>
+            </div>
+            <div class="mapa-info-item">
+              <div class="mapa-info-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              </div>
+              <div class="mapa-info-text">
+                <strong>Referencia</strong>
+                <span>A pasos de la Catedral de Morelia<br>y la Plaza de San Francisco.<br>Cerca del Museo del Dulce.</span>
+              </div>
+            </div>
+            <div class="mapa-info-item">
+              <div class="mapa-info-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <div class="mapa-info-text">
+                <strong>Estacionamiento</strong>
+                <span>No contamos con estacionamiento propio.</span>
+                <span class="parking-badge">Valet parking externo ~$50 MXN</span>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/place/Spaghetteria+La+Piccola+Italia/@19.7023885,-101.1876328,17z"
+               class="btn btn-outline" target="_blank" rel="noopener noreferrer"
+               style="margin-top:0.5rem; width:100%; justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Abrir en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ HORARIOS Y CONTACTO ════════ -->
+    <section id="contacto" aria-labelledby="contacto-heading">
+      <div class="container">
+        <div class="contacto-header">
+          <span class="eyebrow reveal">Horarios & Contacto</span>
+          <h2 class="section-title reveal reveal-delay-1" id="contacto-heading">Visítanos</h2>
+          <div class="ornament reveal reveal-delay-2" style="justify-content:center;" aria-hidden="true">
+            <div class="ornament-line" style="max-width:80px;"></div>
+            <div class="ornament-diamond"></div>
+            <div class="ornament-line" style="max-width:80px;"></div>
+          </div>
+        </div>
+        <div class="contacto-grid">
+          <!-- Horarios -->
+          <div class="reveal">
+            <div class="contacto-block-title">Horarios</div>
+            <div class="horario-featured">
+              <div class="horario-featured-row">
+                <div>
+                  <div class="horario-featured-day">Martes a Domingo</div>
+                  <div class="horario-featured-time">1:00 PM – 7:00 PM</div>
+                </div>
+                <span class="badge-open" style="font-size:0.7rem;padding:0.3rem 0.75rem;">Abierto</span>
+              </div>
+            </div>
+            <div class="horario-lunes">
+              <span style="font-family:var(--font-ui);font-size:0.85rem;color:var(--espresso-soft);">Lunes</span>
+              <span class="badge-closed">Cerrado</span>
+            </div>
+            <div class="warning-box" role="note" style="margin-top:0.75rem;">
+              <strong>⚠️ Fines de semana:</strong> El restaurante se llena rápido. Reserva con anticipación o llega temprano — especialmente sábado y domingo.
+            </div>
+            <div class="cash-only" role="note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--terracotta);margin-top:1px;" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+              <span><strong>Solo efectivo.</strong> No contamos con terminal de tarjeta. Te recomendamos llevar efectivo. Cajero automático cercano disponible en la zona.</span>
+            </div>
+          </div>
+          <!-- Contacto -->
+          <div class="reveal reveal-delay-1">
+            <div class="contacto-block-title">Contacto</div>
+            <div class="contacto-info-item">
+              <div class="contacto-info-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 5.18 2 2 0 015.07 3h3a2 2 0 012 1.72 13 13 0 00.7 2.81 2 2 0 01-.45 2.11L9.91 10a16 16 0 006.06 6.06l.36-.36a2 2 0 012.11-.45 13 13 0 002.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+              </div>
+              <div class="contacto-info-text">
+                <a href="tel:+524433214545">443 321 4545</a>
+                <small>Llámanos para reservaciones</small>
+              </div>
+            </div>
+            <div class="contacto-info-item">
+              <div class="contacto-info-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="contacto-info-text">
+                <a href="https://www.google.com/maps/place/Spaghetteria+La+Piccola+Italia/@19.7023885,-101.1876328,17z" target="_blank" rel="noopener noreferrer">
+                  Fray Manuel Navarrete 53
+                </a>
+                <small>Centro Histórico, Morelia, Michoacán</small>
+              </div>
+            </div>
+            <div class="wa-cta-wrap">
+              <a href="https://wa.me/524433214545?text=Hola%2C+quiero+hacer+una+reservaci%C3%B3n+en+La+Piccola+Italia"
+                 class="wa-btn" target="_blank" rel="noopener noreferrer">
+                <svg width="22" height="22" viewBox="0 0 175.216 175.552" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs><linearGradient id="wag" x1="85.915" x2="86.535" y1="32.567" y2="137.092" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#57d163"/><stop offset="1" stop-color="#23b33a"/></linearGradient></defs>
+                  <path d="M87.184 25.227c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.312-6.179 22.558 23.146-6.069 2.235 1.324c9.387 5.571 20.15 8.517 31.126 8.525h.023c33.707 0 61.14-27.426 61.153-61.135a60.75 60.75 0 0 0-17.895-43.251 60.75 60.75 0 0 0-43.235-17.029z" fill="url(#wag)"/>
+                  <path d="M68.772 55.603c-1.378-3.061-2.828-3.123-4.137-3.176l-3.524-.043c-1.226 0-3.218.46-4.902 2.3s-6.435 6.287-6.435 15.332 6.588 17.785 7.506 19.013 12.718 20.381 31.405 27.75c15.529 6.124 18.689 4.906 22.061 4.6s10.877-4.447 12.408-8.74 1.532-7.971 1.073-8.74-1.685-1.226-3.525-2.146-10.877-5.367-12.562-5.981-2.91-.919-4.137.921-4.746 5.979-5.819 7.206-2.146 1.381-3.985.462-7.76-2.861-14.784-9.124c-5.465-4.873-9.154-10.891-10.228-12.73s-.114-2.835.808-3.751c.825-.824 1.838-2.147 2.759-3.22s1.224-1.84 1.836-3.065.307-2.301-.153-3.22-4.032-10.011-5.66-13.647z" fill="#fff" fill-rule="evenodd"/>
+                </svg>
+                Hacer Reservación por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <span class="footer-logo-main">La Piccola Italia</span>
+          <span class="footer-logo-slogan">Assaggia la differenza</span>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#mapa">Ubicación</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/lapiccolamorelia/"
+             class="social-link" target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram @lapiccolamorelia">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/lapiccolamorelia/"
+             class="social-link" target="_blank" rel="noopener noreferrer"
+             aria-label="Facebook lapiccolamorelia">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Spaghetteria La Piccola Italia · Morelia, Michoacán · Todos los derechos reservados</span>
+        <span>Built with Claude Web Builder by <a href="https://tododeia.com" target="_blank" rel="noopener noreferrer">Tododeia</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════ WHATSAPP FAB ════════ -->
+  <a href="https://wa.me/524433214545?text=Hola%2C+quiero+hacer+una+reservaci%C3%B3n+en+La+Piccola+Italia"
+     class="wa-fab" target="_blank" rel="noopener noreferrer"
+     aria-label="Escríbenos por WhatsApp">
+    <span class="wa-fab-tooltip" aria-hidden="true">Escríbenos por WhatsApp</span>
+    <svg width="28" height="28" viewBox="0 0 175.216 175.552" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="wafab" x1="85.915" x2="86.535" y1="32.567" y2="137.092" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8ffe8"/></linearGradient></defs>
+      <path d="M87.184 25.227c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.312-6.179 22.558 23.146-6.069 2.235 1.324c9.387 5.571 20.15 8.517 31.126 8.525h.023c33.707 0 61.14-27.426 61.153-61.135a60.75 60.75 0 0 0-17.895-43.251 60.75 60.75 0 0 0-43.235-17.029z" fill="url(#wafab)"/>
+      <path d="M68.772 55.603c-1.378-3.061-2.828-3.123-4.137-3.176l-3.524-.043c-1.226 0-3.218.46-4.902 2.3s-6.435 6.287-6.435 15.332 6.588 17.785 7.506 19.013 12.718 20.381 31.405 27.75c15.529 6.124 18.689 4.906 22.061 4.6s10.877-4.447 12.408-8.74 1.532-7.971 1.073-8.74-1.685-1.226-3.525-2.146-10.877-5.367-12.562-5.981-2.91-.919-4.137.921-4.746 5.979-5.819 7.206-2.146 1.381-3.985.462-7.76-2.861-14.784-9.124c-5.465-4.873-9.154-10.891-10.228-12.73s-.114-2.835.808-3.751c.825-.824 1.838-2.147 2.759-3.22s1.224-1.84 1.836-3.065.307-2.301-.153-3.22-4.032-10.011-5.66-13.647z" fill="#25D366" fill-rule="evenodd"/>
+    </svg>
+  </a>
+
+  <script>
+    // ─── HAMBURGER MENU ───
+    const hamburger = document.getElementById('hamburger-btn');
+    const drawer = document.getElementById('mobile-drawer');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      drawer.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      drawer.setAttribute('aria-hidden', !isOpen);
+    });
+
+    // Close drawer on link click
+    drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        drawer.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    // ─── STICKY HEADER SCROLL ───
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // ─── HERO BG SUBTLE KENBURNS ───
+    const heroBg = document.getElementById('hero-bg');
+    setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+    // ─── SCROLL REVEAL ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ─── SMOOTH SCROLL FOR NAV LINKS ───
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const headerH = header.offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ─── TABS ───
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('aria-controls');
+
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add('active');
+      });
+
+      // Keyboard navigation
+      btn.addEventListener('keydown', e => {
+        const tabs = Array.from(tabBtns);
+        const idx = tabs.indexOf(btn);
+        if (e.key === 'ArrowRight') {
+          tabs[(idx + 1) % tabs.length].focus();
+          tabs[(idx + 1) % tabs.length].click();
+        } else if (e.key === 'ArrowLeft') {
+          tabs[(idx - 1 + tabs.length) % tabs.length].focus();
+          tabs[(idx - 1 + tabs.length) % tabs.length].click();
+        }
+      });
+    });
+
+    // ─── ANIMATED COUNTERS ───
+    function animateCounter(el, target, decimals, duration) {
+      const start = 0;
+      const startTime = performance.now();
+      const easeOut = t => 1 - Math.pow(1 - t, 3);
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const value = start + (target - start) * easeOut(progress);
+        el.textContent = decimals ? value.toFixed(1) : Math.floor(value).toLocaleString('es-MX');
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = decimals ? target.toFixed(1) : target.toLocaleString('es-MX');
+      }
+      requestAnimationFrame(step);
+    }
+
+    const ratingBadge = document.getElementById('rating-badge');
+    let counterTriggered = false;
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !counterTriggered) {
+          counterTriggered = true;
+          animateCounter(document.getElementById('counter-rating'), 4.7, true, 2500);
+          animateCounter(document.getElementById('counter-reviews'), 1200, false, 2500);
+          counterObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    if (ratingBadge) counterObserver.observe(ratingBadge);
+
+    // ─── LIGHTBOX ───
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const open = () => {
+        const src = item.getAttribute('data-src');
+        const alt = item.querySelector('img').alt;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+      };
+      item.addEventListener('click', open);
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+    };
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
